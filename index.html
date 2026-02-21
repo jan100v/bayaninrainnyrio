@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayan in Rio — Rainy Day Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --sand: #F5EDD8;
+    --slate: #1E2D3D;
+    --storm: #2C3E50;
+    --rain: #3D5A73;
+    --forest: #2D5A3D;
+    --ember: #C0392B;
+    --cream: #FAF6EE;
+    --ink: #1C1C1C;
+    --muted: #6B6560;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+
+  /* HERO */
+  .hero {
+    background: var(--slate);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 75% 15%, rgba(201,168,76,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 15% 85%, rgba(61,90,115,0.5) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(30,45,61,0.3) 0%, transparent 100%);
+  }
+  /* Rain lines */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      100deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.025) 2px,
+      rgba(255,255,255,0.025) 3px
+    );
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; position: relative; z-index: 1; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(52px, 8vw, 110px); color: var(--sand); line-height: 0.95; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; position: relative; z-index: 1; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 18px; color: rgba(245,237,216,0.65); max-width: 520px; line-height: 1.7; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; position: relative; z-index: 1; }
+  .hero-meta { display: flex; gap: 40px; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; position: relative; z-index: 1; }
+  .meta-item { border-top: 1px solid rgba(201,168,76,0.4); padding-top: 16px; }
+  .meta-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .meta-value { font-size: 15px; color: var(--sand); font-weight: 400; }
+  .scroll-hint { position: absolute; bottom: 40px; right: 60px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,237,216,0.35); writing-mode: vertical-rl; opacity: 0; animation: fadeUp 1s 1.2s forwards; z-index: 1; }
+
+  /* INTRO */
+  .intro { background: var(--sand); padding: 100px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .intro-text h2 { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; margin-bottom: 24px; color: var(--slate); }
+  .intro-text p { font-size: 16px; line-height: 1.8; color: var(--muted); margin-bottom: 16px; }
+  .intro-highlights { display: flex; flex-direction: column; gap: 20px; }
+  .highlight-pill { display: flex; align-items: center; gap: 16px; background: white; border-radius: 12px; padding: 18px 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .pill-icon { font-size: 24px; flex-shrink: 0; }
+  .pill-text { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .pill-text strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
+
+  /* SHARED */
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 38px; color: var(--ink); margin-bottom: 64px; }
+
+  /* TIMELINE */
+  .timeline { padding: 80px 60px; background: var(--cream); }
+  .stop { display: grid; grid-template-columns: 120px 1fr; gap: 0 48px; margin-bottom: 80px; position: relative; }
+  .stop::after { content: ''; position: absolute; left: 50px; top: 80px; bottom: -80px; width: 1px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  .stop:last-child::after { display: none; }
+  .stop-time { text-align: right; padding-top: 6px; }
+  .time-badge { display: inline-block; background: var(--slate); color: var(--gold); font-family: 'DM Mono', monospace; font-size: 12px; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.05em; }
+  .stop-dot { position: absolute; left: 44px; top: 8px; width: 13px; height: 13px; background: var(--gold); border-radius: 50%; border: 3px solid var(--cream); }
+  .stop-content { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+  .stop-image { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .stop-body { padding: 36px; }
+  .stop-number { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+  .stop-title { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--ink); margin-bottom: 6px; }
+  .stop-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 24px; font-style: italic; }
+  .stop-description { font-size: 15px; line-height: 1.8; color: #4A4540; margin-bottom: 24px; }
+
+  .history-box { background: var(--sand); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 20px 24px; margin-bottom: 24px; }
+  .history-box h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .history-box p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+  .alert-box { background: #FFF8E1; border-left: 3px solid #F59E0B; border-radius: 0 12px 12px 0; padding: 16px 20px; margin-bottom: 24px; }
+  .alert-box h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #B45309; margin-bottom: 6px; }
+  .alert-box p { font-size: 14px; line-height: 1.6; color: #78350F; }
+
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .tip { background: var(--cream); border-radius: 10px; padding: 14px 16px; }
+  .tip-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .tip-value { font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .must-try { display: flex; flex-wrap: wrap; gap: 8px; }
+  .must-try-tag { background: var(--slate); color: var(--sand); font-size: 12px; padding: 5px 14px; border-radius: 20px; }
+
+  /* TRANSFER BLOCK */
+  .transfer-block { background: var(--rain); padding: 28px 36px; margin: 0 60px 0; border-radius: 16px; display: flex; align-items: center; gap: 24px; margin-bottom: -20px; position: relative; z-index: 2; }
+  .transfer-icon { font-size: 28px; flex-shrink: 0; }
+  .transfer-body { flex: 1; }
+  .transfer-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,237,216,0.5); margin-bottom: 4px; }
+  .transfer-route { font-size: 15px; color: var(--sand); font-weight: 500; margin-bottom: 4px; }
+  .transfer-detail { font-size: 13px; color: rgba(245,237,216,0.6); }
+
+  /* LUNCH BLOCK */
+  .restaurant-block { margin: 60px 60px 0; }
+  .restaurant-header { background: var(--forest); padding: 36px; border-radius: 20px 20px 0 0; }
+  .restaurant-header .stop-number { color: rgba(255,255,255,0.5); }
+  .restaurant-header .stop-title { color: white; font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 6px; }
+  .restaurant-header .stop-subtitle { color: rgba(255,255,255,0.6); font-size: 13px; font-style: italic; }
+  .restaurant-options { display: grid; grid-template-columns: repeat(3, 1fr); background: white; border-radius: 0 0 20px 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); overflow: hidden; }
+  .restaurant-option { padding: 28px; border-right: 1px solid var(--cream); }
+  .restaurant-option:last-child { border-right: none; }
+  .option-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+  .badge-a { background: #FFF3E0; color: #E65100; }
+  .badge-b { background: #F3E5F5; color: #6A1B9A; }
+  .badge-c { background: #E8F5E9; color: #2E7D32; }
+  .restaurant-option h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 4px; }
+  .restaurant-option .address { font-size: 11px; color: var(--muted); margin-bottom: 12px; font-family: 'DM Mono', monospace; }
+  .restaurant-option p { font-size: 14px; line-height: 1.7; color: #4A4540; margin-bottom: 14px; }
+  .restaurant-option .quote { font-style: italic; font-size: 13px; color: var(--slate); border-top: 1px solid var(--cream); padding-top: 12px; }
+  .rest-photo { width: 100%; height: 160px; object-fit: cover; display: block; border-radius: 10px; margin-bottom: 14px; }
+
+  /* PANEL */
+  .panel-accent { padding: 80px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .panel-accent.slate-bg { background: var(--slate); }
+  .panel-accent.storm-bg { background: var(--storm); }
+  .panel-text h2 { font-family: 'Playfair Display', serif; font-size: 42px; color: white; line-height: 1.2; margin-bottom: 20px; }
+  .panel-text p { font-size: 16px; color: rgba(255,255,255,0.72); line-height: 1.8; }
+  .panel-facts { display: flex; flex-direction: column; gap: 16px; }
+  .fact-item { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 20px 24px; border: 1px solid rgba(255,255,255,0.12); }
+  .fact-item h4 { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .fact-item p { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+
+  /* METRO SECTION */
+  .metro-section { background: var(--slate); padding: 48px 60px; }
+  .metro-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(201,168,76,0.25); border-radius: 20px; padding: 36px; display: flex; gap: 40px; align-items: center; }
+  .metro-icon { font-size: 56px; flex-shrink: 0; }
+  .metro-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--sand); margin-bottom: 10px; }
+  .metro-body p { font-size: 15px; color: rgba(245,237,216,0.65); line-height: 1.8; margin-bottom: 16px; }
+  .metro-route { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .metro-stop { background: var(--gold); color: var(--slate); padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+  .metro-arrow { color: rgba(245,237,216,0.4); font-size: 18px; }
+
+  /* DINNER */
+  .dinner-section { padding: 80px 60px; background: var(--cream); }
+  .dinner-header { margin-bottom: 32px; }
+  .dinner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .dinner-card-item { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+  .dinner-card-item.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .dinner-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .dinner-img.tall { height: 100%; min-height: 280px; }
+  .dinner-body { padding: 28px; }
+  .dinner-badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; background: #FFF3E0; color: #E65100; }
+  .dinner-badge.blue { background: #E3F2FD; color: #1565C0; }
+  .dinner-badge.green { background: #E8F5E9; color: #2E7D32; }
+  .dinner-badge.purple { background: #F3E5F5; color: #6A1B9A; }
+  .dinner-body h4 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+  .dinner-body .address { font-size: 11px; color: var(--muted); margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+  .dinner-body p { font-size: 14px; line-height: 1.7; color: #4A4540; }
+  .dinner-quote { font-style: italic; font-size: 13px; color: var(--slate); border-top: 1px solid var(--cream); padding-top: 12px; margin-top: 12px; }
+
+  /* CHECKLIST */
+  .checklist-section { background: var(--storm); padding: 80px 60px; }
+  .checklist-section .section-label { color: var(--gold); }
+  .checklist-section .section-title { color: white; }
+  .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .check-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; }
+  .check-icon { font-size: 28px; margin-bottom: 12px; }
+  .check-card h4 { font-size: 15px; color: white; font-weight: 500; margin-bottom: 6px; }
+  .check-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .footer { background: var(--ink); padding: 60px; text-align: center; }
+  .footer h3 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); margin-bottom: 12px; }
+  .footer p { font-size: 14px; color: rgba(255,255,255,0.35); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    .hero, .intro, .panel-accent, .timeline, .metro-section, .dinner-section, .checklist-section { padding: 48px 24px; }
+    .intro, .panel-accent { grid-template-columns: 1fr; }
+    .restaurant-options, .checklist-grid, .dinner-grid { grid-template-columns: 1fr; }
+    .dinner-card-item.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .stop { grid-template-columns: 72px 1fr; gap: 0 20px; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .restaurant-block, .transfer-block { margin-left: 24px; margin-right: 24px; }
+    .metro-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Bayan in Rio · Rainy Day Edition · February 2026</div>
+  <h1>Rio na<br><em>Chuva</em></h1>
+  <p class="hero-sub">The rain didn't cancel the day. It just moved it indoors — into some of the most extraordinary spaces this city has ever built. Architecture, art, science, history, and food. All under cover.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-label">Duration</div><div class="meta-value">9:30 AM – 8:00 PM</div></div>
+    <div class="meta-item"><div class="meta-label">Stops</div><div class="meta-value">7 locations</div></div>
+    <div class="meta-item"><div class="meta-label">Philosophy</div><div class="meta-value">100% Indoor · Zero compromise</div></div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-text">
+    <h2>The Rain Changed the Plan. Not the Ambition.</h2>
+    <p>A rainy Sunday in Rio is not a lesser Sunday. The city's greatest cultural institutions are all indoors — and on a wet day, they're calmer, less crowded, and more yours.</p>
+    <p>The logic of this day is simple and deliberate: visual impact → historic café → South America's largest aquarium → lunch → the museum of the future → presidential history → modern culture → dinner.</p>
+    <p>Every single stop is sheltered. Every transition is planned. The only thing getting wet today is the street outside.</p>
+  </div>
+  <div class="intro-highlights">
+    <div class="highlight-pill"><div class="pill-icon">🏛️</div><div class="pill-text"><strong>A 1906 bank + a legendary café</strong>The CCBB is one of the finest cultural centers in Brazil — and inside it, the Confeitaria Colombo has been serving coffee since 1894.</div></div>
+    <div class="highlight-pill"><div class="pill-icon">🐠</div><div class="pill-text"><strong>Largest aquarium in South America</strong>AquaRio holds 5 million liters of water and a tunnel you walk through surrounded by sharks.</div></div>
+    <div class="highlight-pill"><div class="pill-icon">🚀</div><div class="pill-text"><strong>103,000 reviews · 4.7 stars</strong>The Museu do Amanhã is one of the most visited museums in Latin America — and one of the most beautiful buildings ever built in Rio.</div></div>
+    <div class="highlight-pill"><div class="pill-icon">🎭</div><div class="pill-text"><strong>Art & tech to close the afternoon</strong>Oi Futuro brings contemporary culture, VR, and rooftop views — free entry, zero crowds.</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="section-label">The Itinerary</div>
+  <h2 class="section-title">Your day, stop by stop</h2>
+
+  <!-- STOP 1: CCBB -->
+  <div class="stop">
+    <div class="stop-time"><span class="time-badge">9:30 AM</span></div>
+    <div class="stop-dot"></div>
+    <div class="stop-content">
+      <img class="stop-image" src="https://lh3.googleusercontent.com/places/ANXAkqE1vACEAmH2d1llOL81WbS3SqacoHqiNgOguA9azY0KyDTUtOKDuCbU4VGNFJKOZqagYFEymt2n93IkTTYQqy6eho8XsRsWdw=s1600-w1200" alt="CCBB Rio" onerror="this.style.display='none'">
+      <div class="stop-body">
+        <div class="stop-number">Stop 01 · Centro</div>
+        <h3 class="stop-title">CCBB + Confeitaria Colombo</h3>
+        <p class="stop-subtitle">Centro Cultural Banco do Brasil · Open Sunday 9 AM – 8 PM · Free exhibitions · Rua Primeiro de Março, 66</p>
+        <p class="stop-description">Two stops in one — which is exactly what a rainy day deserves. The CCBB occupies a neoclassical 1906 bank building in the heart of Rio's historic center, with soaring ceilings, vintage elevators operated by hand, and rotating art and culture exhibitions spread across multiple floors. It is consistently rated as one of the finest cultural centers in Brazil.</p>
+        <p class="stop-description">Inside the building, a branch of the <strong>Confeitaria Colombo</strong> — Rio's most iconic café, founded in 1894 — operates with the full grandeur of the original: Belle Époque mirrors, marble counters, and pastries that have been made the same way for over a century. Start here before the exhibitions. Order a café com leite and a brigadeiro, sit under the high ceilings, and take five minutes to simply be inside one of the most beautiful rooms in Rio.</p>
+        <div class="history-box">
+          <h4>The bank that became a cultural landmark</h4>
+          <p>Built in 1906 as the headquarters of the Banco do Brasil, the building was designed in the same wave of civic grandeur that transformed Rio's waterfront at the turn of the century. After the bank relocated, the building was converted into one of Brazil's most important cultural institutions in 1989. On the 4th floor, a permanent Museum of Money traces Brazil's entire financial history — surprisingly one of the most compelling exhibits in the building.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-label">Tickets</div><div class="tip-value">Free, but each exhibition requires a separate ticket. Use the staff booth if the self-service machines give trouble — they always help foreigners.</div></div>
+          <div class="tip"><div class="tip-label">Colombo inside</div><div class="tip-value">Order a coffee and a brigadeiro. Sit. Look up at the ceiling. Take your time — this is the breakfast stop.</div></div>
+        </div>
+        <div class="must-try">
+          <span class="must-try-tag">Colombo café + brigadeiro</span>
+          <span class="must-try-tag">4th floor Money Museum</span>
+          <span class="must-try-tag">Vintage elevator</span>
+          <span class="must-try-tag">Current main exhibition</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFER 1 -->
+<div class="transfer-block" style="margin: 0 60px 0;">
+  <div class="transfer-icon">🚕</div>
+  <div class="transfer-body">
+    <div class="transfer-label">Transfer · ~15 min</div>
+    <div class="transfer-route">CCBB → AquaRio</div>
+    <div class="transfer-detail">Uber recommended on a rainy day. ~R$15–20. Drop-off at Praça Muhammad Ali, Porto Maravilha area.</div>
+  </div>
+</div>
+
+<section class="timeline" style="padding-top: 60px;">
+  <!-- STOP 2: AQUARIO -->
+  <div class="stop">
+    <div class="stop-time"><span class="time-badge">11:15 AM</span></div>
+    <div class="stop-dot"></div>
+    <div class="stop-content">
+      <img class="stop-image" src="https://lh3.googleusercontent.com/places/ANXAkqFMOUiW2bpOXjtKxZnIHqV1MyFv1ze01h1r__BCfr5xXGD7qS-MgMPiBOX9NKGo4EAZS9yy3-6BI2zWjr2waht1O662373rU18=s1600-w1200" alt="AquaRio" onerror="this.style.display='none'">
+      <div class="stop-body">
+        <div class="stop-number">Stop 02 · Porto Maravilha</div>
+        <h3 class="stop-title">AquaRio</h3>
+        <p class="stop-subtitle">South America's Largest Aquarium · Open Sunday 9 AM – 6 PM · Buy tickets online · Praça Muhammad Ali, s/n</p>
+        <p class="stop-description">Five million liters of water, 350 species, and a walk-through tunnel 35 meters long where sharks, rays, and sea turtles drift directly overhead. AquaRio is housed in a 14-story building in Rio's revitalized port district, and on a rainy Sunday it will be at its most atmospheric — the light inside feels different when the sky outside is grey. Go straight to the main tunnel first, then loop back through the other tanks at your own pace.</p>
+        <div class="history-box">
+          <h4>Built on the bones of a forgotten port</h4>
+          <p>AquaRio sits in the Porto Maravilha district, which underwent one of Latin America's most ambitious urban renewal projects ahead of the 2016 Olympics. The area was a decaying industrial port for over a century; today it holds the Museu do Amanhã, the Museu de Arte do Rio, and this aquarium — all within walking distance of each other, connected by waterfront promenades designed by one of Brazil's most celebrated landscape architects.</p>
+        </div>
+        <div class="alert-box">
+          <h4>⚠️ Important — buy before you go</h4>
+          <p>Purchase tickets online at aquariomarinhodorio.com.br before arriving. On a rainy Sunday, the queue for walk-up tickets can be significant. Online entry saves 30–45 minutes at the door.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-label">Main event</div><div class="tip-value">The walk-through tunnel at the end. Don't rush there — let the anticipation build through the other tanks first.</div></div>
+          <div class="tip"><div class="tip-label">Time</div><div class="tip-value">1h15 is enough. Don't overstay. The Museu do Amanhã is right next door and you'll want energy for it.</div></div>
+        </div>
+        <div class="must-try">
+          <span class="must-try-tag">Main tunnel (sharks overhead)</span>
+          <span class="must-try-tag">Jellyfish & plastics exhibit</span>
+          <span class="must-try-tag">Sea turtle tank</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LUNCH -->
+<div class="restaurant-block">
+  <div class="restaurant-header">
+    <div class="stop-number">Stop 03 · Centro / Lapa Area</div>
+    <h3 class="stop-title">Lunch · Choose on the day</h3>
+    <p class="stop-subtitle">~10–15 min from AquaRio by Uber · Aim to sit down by 13:10 · Rain = restaurants fill faster than usual</p>
+  </div>
+  <div class="restaurant-options">
+    <div class="restaurant-option">
+      <img class="rest-photo" src="https://lh3.googleusercontent.com/places/ANXAkqHEFmQO_qA9ptPle49QMvWtZovrpGk0y9KEr2iRGbpalQFrpS-cM2CbRWTCvyw4HfpLz0IWbnxYofZZhvKCt7KIB9wbeizQlus=s800-w600" alt="Cais do Oriente" onerror="this.style.display='none'">
+      <span class="option-badge badge-a">🏛️ Most Cinematic</span>
+      <h4>Cais do Oriente</h4>
+      <div class="address">Rua Visconde de Itaboraí, 8 · Centro · Dom até 19h</div>
+      <p>A 19th-century warehouse transformed into one of Rio's most dramatic dining rooms — greenhouse-style glass roof, lush greenery, and exceptional service. On a rainy day, the light through the glass roof makes it feel like eating inside a botanical garden. Order the moqueca or the grilled meats.</p>
+      <p class="quote">"We ate here twice during our trip. It became our favorite restaurant in Brazil."</p>
+    </div>
+    <div class="restaurant-option">
+      <img class="rest-photo" src="https://lh3.googleusercontent.com/place-photos/AL8-SNGnlxoe4NNkoDrH7HLMU9xfM_NwM63yxPorbsD8VvBOdmDOrieDNumJe5al4I6f71gu3peWiIaDpubF7_jM9gDtREIaim7FX5WDfTzK2Zfl6_EN7ln0GSEtOu44rTdWD_VuA9k1l4w2LOURme4fmzs3ZQ=s800-w600" alt="Nova Capela" onerror="this.style.display='none'">
+      <span class="option-badge badge-b">🇵🇹 Most Historic</span>
+      <h4>Nova Capela</h4>
+      <div class="address">Av. Mem de Sá, 96 · Lapa · Dom 11h–meia-noite</div>
+      <p>A Lapa institution since 1923, with original tilework, wood panels, and an atmosphere unchanged in a century. Famous for its bacalhau (salt cod) and the Oswaldo Aranha steak — a Rio classic. The kind of place where the food and the room are equally the point. Best lamb in the neighborhood, slow-cooked for 8 hours.</p>
+      <p class="quote">"The best Brazilian food I had on my trip. Walked in and the place was packed with locals."</p>
+    </div>
+    <div class="restaurant-option">
+      <img class="rest-photo" src="https://lh3.googleusercontent.com/place-photos/AL8-SNGomdEmuNItkwmp-ldjFealvFaIv9847kuo0qNhohVBwF4NMq98vh2ZFvcJoBQdH63THGfKg9mjOe8NI9OjRwWjhNFdYmeAw_y2vdTfc672505oLdkeQGgcjsmjK_33-eIPmgZ3Sw0FWHupLg=s800-w600" alt="Braseiro Labuta" onerror="this.style.display='none'">
+      <span class="option-badge badge-c">🔥 Most Local</span>
+      <h4>Braseiro Labuta</h4>
+      <div class="address">Rua do Senado, 65 · Centro · Dom 12h–19h</div>
+      <p>A neighborhood braseiro (grill house) with zero tourist presence — the kind of spot where the street outside fills with locals pulling up chairs on a dry day, and packs the indoor tables when it rains. Picanha, fraldinha, and costela cooked over charcoal. Cold beer. Honest prices. This is how cariocas actually eat on a Sunday.</p>
+      <p class="quote">"Not what I'd describe as a tourist trap. Found the street packed with locals."</p>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: PORTO MARAVILHA -->
+<section class="panel-accent slate-bg" style="margin-top: 60px;">
+  <div class="panel-text">
+    <h2>Porto Maravilha — Rio's Most Dramatic Reinvention</h2>
+    <p>The port district that hosts both AquaRio and the Museu do Amanhã was once the most neglected part of Rio's waterfront — a maze of warehouses, elevated highways, and decaying infrastructure that cut the city off from its own bay for decades. A R$8 billion urban project demolished the Perimetral overpass and rebuilt 5 million square meters of public space ahead of the 2016 Olympics, reconnecting the city to the sea and creating one of South America's most ambitious urban transformations.</p>
+  </div>
+  <div class="panel-facts">
+    <div class="fact-item"><h4>The Overpass That Disappeared</h4><p>The Perimetral elevated highway ran directly along the waterfront for nearly 4km. Its demolition in 2014 was one of the most dramatic moments in Rio's modern urban history — and it unlocked the entire port area for redevelopment.</p></div>
+    <div class="fact-item"><h4>VLT — The Light Rail</h4><p>A new light rail system connects the port district to the city center. On a rainy day it's one of the most pleasant ways to move through this part of Rio — dry, frequent, and scenic.</p></div>
+    <div class="fact-item"><h4>Real Estate Context</h4><p>Porto Maravilha has one of the highest concentrations of new high-rise residential development in Rio, with values that have more than tripled since 2014 — driven almost entirely by proximity to these cultural institutions.</p></div>
+  </div>
+</section>
+
+<!-- TRANSFER 2 -->
+<div class="transfer-block" style="margin: 40px 60px 0;">
+  <div class="transfer-icon">🚶</div>
+  <div class="transfer-body">
+    <div class="transfer-label">Transfer · 3 min on foot</div>
+    <div class="transfer-route">AquaRio / Lunch → Museu do Amanhã</div>
+    <div class="transfer-detail">The Museu do Amanhã is directly adjacent to AquaRio on the Praça Mauá waterfront. Same neighborhood, 3-minute walk under any cover you can find.</div>
+  </div>
+</div>
+
+<section class="timeline" style="padding-top: 60px;">
+  <!-- STOP 4: MUSEU DO AMANHÃ -->
+  <div class="stop">
+    <div class="stop-time"><span class="time-badge">2:30 PM</span></div>
+    <div class="stop-dot"></div>
+    <div class="stop-content">
+      <img class="stop-image" src="https://lh3.googleusercontent.com/place-photos/AL8-SNGa2qsp780pmQxxtkd3t9DdF5NObLnkl7jXoc6ahRKzJYGu2hKhEmxQnnZepJilvNs9J12ohFwsglOoLLuN-Ima-Drvkvb_ybaHSY3DUx9dsFIU_WKna-vE6de-yyaFDUCdIbbdzbaq9MJWR9YjX0_eqg=s1600-w1200" alt="Museu do Amanhã" onerror="this.style.display='none'">
+      <div class="stop-body">
+        <div class="stop-number">Stop 04 · Porto Maravilha</div>
+        <h3 class="stop-title">Museu do Amanhã</h3>
+        <p class="stop-subtitle">Museum of Tomorrow · Open Sunday 10 AM – 6 PM · Praça Mauá, 1</p>
+        <p class="stop-description">Designed by the Spanish architect Santiago Calatrava, the Museu do Amanhã is one of the most striking buildings constructed in Brazil in the 21st century — a long, sinuous white structure that appears to float above the Guanabara Bay waterfront, its cantilevered roof extending dramatically over the water. Inside, the museum asks a single question across five interconnected sections: what kind of future do we want to build? The experience is immersive, interactive, and genuinely moving — not a typical science museum.</p>
+        <div class="history-box">
+          <h4>Calatrava's only building in Brazil</h4>
+          <p>Santiago Calatrava — the architect behind the Milwaukee Art Museum, the City of Arts and Sciences in Valencia, and the 9/11 transit hub in New York — designed this as his sole Brazilian commission. The structure's movable solar fins rotate throughout the day to minimize heat gain, making the building itself a working demonstration of the sustainable future the museum advocates for. It opened in December 2015, just months before the Olympics arrived in Rio.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-label">Strategy</div><div class="tip-value">Follow the main circuit in order. Don't try to read every panel — focus on the immersive experiences and installations. The Cosmos section at the beginning is the most spectacular.</div></div>
+          <div class="tip"><div class="tip-label">Time</div><div class="tip-value">1 hour is enough to see the highlights without fatigue. The restaurant downstairs serves food from the Amazon — worth a coffee stop even if you just had lunch.</div></div>
+        </div>
+        <div class="must-try">
+          <span class="must-try-tag">Cosmos immersive dome</span>
+          <span class="must-try-tag">Terra — climate section</span>
+          <span class="must-try-tag">Anthropocene gallery</span>
+          <span class="must-try-tag">Architecture from outside</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRO SECTION -->
+<section class="metro-section">
+  <div class="metro-card">
+    <div class="metro-icon">🚇</div>
+    <div class="metro-body">
+      <h3>Metro to Catete — the smart rainy day move</h3>
+      <p>Skip Uber for this transfer. The metro is faster, predictable, dry, and drops you one block from the palace. On a wet Sunday afternoon, Uber wait times in Centro can stretch to 15+ minutes. The metro takes 12 minutes and costs R$7.90.</p>
+      <div class="metro-route">
+        <div class="metro-stop">Carioca Station</div>
+        <div class="metro-arrow">→</div>
+        <div class="metro-stop">Line 1 South</div>
+        <div class="metro-arrow">→</div>
+        <div class="metro-stop">Catete Station</div>
+        <div class="metro-arrow">→</div>
+        <div class="metro-stop">2 min walk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline" style="padding-top: 60px;">
+  <!-- STOP 5: MUSEU DA REPÚBLICA -->
+  <div class="stop">
+    <div class="stop-time"><span class="time-badge">4:10 PM</span></div>
+    <div class="stop-dot"></div>
+    <div class="stop-content">
+      <img class="stop-image" src="https://lh3.googleusercontent.com/place-photos/AL8-SNFVpo2Yd2ZVnwfafbc9OHFNU_PUg21Z0klI1E1dhUaK87h0eR9DNCdLvdz3ZI-hWMVVB0k5N-A43Yt-N5rmvX37XmzBoFIoaaEGDvOYIoHEs0YWaCF2DD5rUJND0O1lp5RIO83wM-bdNrj0dDY=s1600-w1200" alt="Museu da República" onerror="this.style.display='none'">
+      <div class="stop-body">
+        <div class="stop-number">Stop 05 · Catete</div>
+        <h3 class="stop-title">Museu da República</h3>
+        <p class="stop-subtitle">Palácio do Catete · Open Sunday 11 AM – 5 PM · Free entry · Rua do Catete, 153</p>
+        <p class="stop-description">From 1894 to 1960, this neoclassical palace was the official residence and working office of the President of Brazil. Today it is one of Rio's finest museums — and one of its best-kept secrets. The grand staircase, the formal reception rooms, and the intimate private quarters are all preserved with extraordinary care. The gardens alone, with their imperial palms and wandering ducks, are worth the detour on a rainy afternoon.</p>
+        <div class="history-box">
+          <h4>The room where Brazilian history changed</h4>
+          <p>On August 24, 1954, President Getúlio Vargas shot himself in the heart in his bedroom on the second floor of this palace, leaving behind a letter that became one of the most powerful political documents in Brazilian history. The room is preserved exactly as it was that morning — including the pyjamas he was wearing, bloodstained and displayed in a glass case. It is one of the most quietly haunting rooms in any museum in South America.</p>
+        </div>
+        <div class="alert-box">
+          <h4>⚠️ Verify before visiting</h4>
+          <p>Some recent visitors report the palace interior has been closed for renovation since early 2025. The gardens are always open and free. Confirm the interior status on their website or by calling ahead — if closed, the Oi Futuro next on the itinerary absorbs the time beautifully.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-label">The gardens</div><div class="tip-value">Even if the palace is closed, the gardens are free and open — tropical, calm, and full of character. The ducks have been a fixture for decades.</div></div>
+          <div class="tip"><div class="tip-label">Context for Bayan</div><div class="tip-value">The neighborhood around Catete has some of the most architecturally interesting residential stock in Rio — ask your guide about the building values here.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 6: OI FUTURO -->
+  <div class="stop">
+    <div class="stop-time"><span class="time-badge">5:10 PM</span></div>
+    <div class="stop-dot"></div>
+    <div class="stop-content">
+      <img class="stop-image" src="https://lh3.googleusercontent.com/places/ANXAkqGhczKFdTkh47y-sxpWic-jHhkKcjTQcWYJggIJ2JgtL6bmAE0nZMPQ1ZS0aNjnkRpFvWYJS2LnuGocSW1qiOsiMU0jdqelS4Y=s1600-w1200" alt="Oi Futuro Flamengo" onerror="this.style.display='none'">
+      <div class="stop-body">
+        <div class="stop-number">Stop 06 · Flamengo</div>
+        <h3 class="stop-title">Futuros — Arte e Tecnologia</h3>
+        <p class="stop-subtitle">Formerly Oi Futuro · Open Sunday 11 AM – 8 PM · Free entry · Rua Dois de Dezembro, 63</p>
+        <p class="stop-description">A 5-minute walk from the Palácio do Catete, this contemporary cultural center occupies a handsome early 20th-century building in Flamengo and hosts rotating exhibitions at the intersection of art, technology, and communication. The permanent collection traces the history of telecommunications in Brazil — from Morse code to mobile phones — with enough original artifacts and interactive displays to make it genuinely interesting. The highlight for many visitors is the rooftop: an open terrace with a coffee cart and an unobstructed view toward Flamengo beach.</p>
+        <div class="history-box">
+          <h4>Brazil's telecommunications history in one building</h4>
+          <p>Futuros was founded by Oi, once Brazil's largest telecommunications company, as a cultural investment in the neighborhoods it served. The collection of vintage telephony equipment is one of the most complete in Latin America — generations of Brazilians recognize pieces that defined their childhoods, from rotary phones to the early mobile era. It's a time capsule as much as a technology museum.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-label">Rooftop</div><div class="tip-value">Don't leave without going to the rooftop. Coffee, open air (even if drizzling), and a view of Flamengo beach that most people in Rio have never seen.</div></div>
+          <div class="tip"><div class="tip-label">Duration</div><div class="tip-value">40–45 minutes. Light visit to close the cultural afternoon — don't try to stretch it into more than it is.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DINNER -->
+<section class="dinner-section">
+  <div class="dinner-header">
+    <div class="section-label">Evening</div>
+    <h2 class="section-title">Dinner · Choose on the night</h2>
+  </div>
+  <div class="dinner-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <!-- JOAQUINA -->
+    <div class="dinner-card-item">
+      <img class="dinner-img" src="https://lh3.googleusercontent.com/places/ANXAkqEYbvOS0V_mezWFHMv6hUU9j4MBaOrVvZKEZ2eLbjvbjoZmxZGCvGh5rUypJ1aqQHLp6MIHJb12bzaDE0llB_whvmDLFr8EWb0=s800-w600" alt="Joaquina" onerror="this.style.display='none'">
+      <div class="dinner-body">
+        <span class="dinner-badge">⭐ Brazilian · Leme</span>
+        <h4>Joaquina</h4>
+        <div class="address">Av. Atlântica, 974 · Leme · Dom até meia-noite · 4.7★</div>
+        <p>Two-time best Brazilian restaurant in Rio. Right on the Copacabana boardwalk at the calm Leme end — bolinhos de arroz, escondidinho de carne seca, picadinho carioca, sorvete de tapioca. Zero tourist trap energy.</p>
+        <p class="dinner-quote">"Every dish was spot on. Best food we had in Rio."</p>
+      </div>
+    </div>
+    <!-- XIAN -->
+    <div class="dinner-card-item">
+      <img class="dinner-img" src="https://lh3.googleusercontent.com/place-photos/AL8-SNHEHmbQlMdMjiIkXhdU49pkajfjLY9FKWGOK6YKRbb5tHoEd8Gu956566ZOSI7wPcpoaTYOkwhSknCjAdMa9uPT0fA9YTzRyz94BFUuw5w2GPCwJXqrXmQk0-zAkdYGuSfJ1FoRz2teBm6CUA=s800-w600" alt="Xian" onerror="this.style.display='none'">
+      <div class="dinner-body">
+        <span class="dinner-badge blue">🌆 Asian Fusion · Centro</span>
+        <h4>Xian</h4>
+        <div class="address">Av. Almirante Silvio de Noronha, 365 · Dom até 22h · 4.6★</div>
+        <p>Rooftop overlooking the marina, with Sugarloaf in the background. Order the oxtail dumplings and the black salmon. More sophisticated, more expensive — the right call if the day calls for something elevated.</p>
+        <p class="dinner-quote">"Beautiful views. Service was great. The oxtail dumplings are a must."</p>
+      </div>
+    </div>
+    <!-- BELMONTE -->
+    <div class="dinner-card-item">
+      <img class="dinner-img" src="https://lh3.googleusercontent.com/place-photos/AL8-SNH6w3WdrE3OUYoJ-Rj_84bq6_QThZF2NZ8Ax7I5V3bKgOm5lb4BgCtu28LJRyvdyaynPdQXzyI8Zem3wSBsN1ITxsP8lztgfYklzE6_Fw543Ochgg5gO9dKRA7vetNl7xEqfw_6f2KsnASSyw=s800-w600" alt="Belmonte" onerror="this.style.display='none'">
+      <div class="dinner-body">
+        <span class="dinner-badge green">🍺 Boteco · Flamengo</span>
+        <h4>Belmonte Flamengo</h4>
+        <div class="address">Praia do Flamengo, 300 · Dom 11h–1h · 4.3★</div>
+        <p>Ten minutes on foot from Oi Futuro, right on Flamengo beach. Not just dinner — a cold beer while the rain lets up, grilled octopus, a caipirinha or two, and the city slowly exhaling around you. The kind of place you arrive at 7 PM and leave at 9 without noticing.</p>
+        <p class="dinner-quote">"Best caipirinhas in the city. Great vibe. We went every night."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="checklist-section">
+  <div class="section-label">Before You Go</div>
+  <h2 class="section-title">Rainy Day Checklist</h2>
+  <div class="checklist-grid">
+    <div class="check-card"><div class="check-icon">🎟️</div><h4>AquaRio tickets online</h4><p>Buy before Sunday at aquariomarinhodorio.com.br. On a rainy day the walk-up queue can be 30–45 min. Online entry skips it entirely.</p></div>
+    <div class="check-card"><div class="check-icon">☂️</div><h4>One good umbrella</h4><p>Transfers between stops are short, but they're outside. One solid umbrella — not a flimsy R$10 one from a vendor — makes all the difference.</p></div>
+    <div class="check-card"><div class="check-icon">🚇</div><h4>Metro card loaded</h4><p>Have a loaded metro card or R$8 in change for the Carioca → Catete leg (R$7,90). Faster and drier than Uber in the afternoon rain.</p></div>
+    <div class="check-card"><div class="check-icon">🍽️</div><h4>Arrive at lunch before 13:30</h4><p>Rainy Sundays fill restaurants earlier than usual. If there's a hostess writing names at the door when you arrive — go to your second option immediately.</p></div>
+    <div class="check-card"><div class="check-icon">🔋</div><h4>Power bank</h4><p>Full day indoors still means GPS, Uber, and hundreds of photos. Don't trust your battery to make it to dinner unassisted.</p></div>
+    <div class="check-card"><div class="check-icon">⚠️</div><h4>Confirm Catete palace</h4><p>Call or check museudarepublica.museus.gov.br the morning of your visit. If the interior is still closed for renovation, the gardens + Oi Futuro absorb the time perfectly.</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <h3>Rio chuvoso também é lindo, Bayan. 🌧️</h3>
+  <p style="color: rgba(255,255,255,0.5); margin-top: 12px; font-size: 16px;">Some cities hide in the rain. Rio just changes rooms.</p>
+  <p style="margin-top: 32px;">Curated with local knowledge · February 2026 · Rio de Janeiro, Brasil</p>
+</footer>
+
+</body>
+</html>
